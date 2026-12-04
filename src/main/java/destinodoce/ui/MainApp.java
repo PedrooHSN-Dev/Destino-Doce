@@ -1,5 +1,6 @@
 package destinodoce.ui;
 
+import destinodoce.util.CatalogoInicial;
 import destinodoce.util.JpaUtil;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -14,6 +15,7 @@ public class MainApp extends Application {
     @Override
     public void start(Stage palcoPrincipal) throws IOException {
         JpaUtil.iniciar();
+        CatalogoInicial.popularSeVazio();
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/destinodoce/ui/MainView.fxml"));
         Parent raiz = loader.load();
