@@ -63,7 +63,7 @@ public class PedidoRepositorio {
         EntityManager em = JpaUtil.getEntityManager();
         try {
             return em.createQuery(
-                            "select p from Pedido p left join fetch p.cliente order by p.data desc",
+                            "select distinct p from Pedido p left join fetch p.cliente left join fetch p.itens order by p.data desc",
                             Pedido.class)
                     .getResultList();
         } finally {
@@ -103,7 +103,7 @@ public class PedidoRepositorio {
         EntityManager em = JpaUtil.getEntityManager();
         try {
             return em.createQuery(
-                            "select p from Pedido p left join fetch p.cliente "
+                            "select distinct p from Pedido p left join fetch p.cliente left join fetch p.itens "
                                     + "where p.status = :status order by p.data desc",
                             Pedido.class)
                     .setParameter("status", status)
@@ -117,7 +117,7 @@ public class PedidoRepositorio {
         EntityManager em = JpaUtil.getEntityManager();
         try {
             return em.createQuery(
-                            "select p from Pedido p left join fetch p.cliente "
+                            "select distinct p from Pedido p left join fetch p.cliente left join fetch p.itens "
                                     + "where p.tipo = :tipo order by p.data desc",
                             Pedido.class)
                     .setParameter("tipo", tipo)
@@ -132,7 +132,7 @@ public class PedidoRepositorio {
         try {
             String termo = "%" + trechoDoNome.toLowerCase() + "%";
             return em.createQuery(
-                            "select p from Pedido p left join fetch p.cliente c "
+                            "select distinct p from Pedido p left join fetch p.cliente c left join fetch p.itens "
                                     + "where lower(c.nome) like :termo order by p.data desc",
                             Pedido.class)
                     .setParameter("termo", termo)
