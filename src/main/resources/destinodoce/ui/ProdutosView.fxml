@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="destinodoce.ui.ProdutosController" spacing="12" styleClass="tela" VBox.vgrow="ALWAYS">
+
+    <Label text="Produtos" styleClass="titulo-tela"/>
+
+    <HBox spacing="8">
+        <TextField fx:id="campoPesquisa" promptText="Pesquisar por nome ou sabor" HBox.hgrow="ALWAYS"/>
+        <Button text="Pesquisar" onAction="#pesquisar" styleClass="botao-secundario"/>
+        <Button text="Mostrar todos" onAction="#carregarTodos" styleClass="botao-secundario"/>
+    </HBox>
+
+    <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colunaNome" text="Nome" prefWidth="140"/>
+            <TableColumn fx:id="colunaCategoria" text="Categoria" prefWidth="120"/>
+            <TableColumn fx:id="colunaSabor" text="Sabor" prefWidth="180"/>
+            <TableColumn fx:id="colunaPreco" text="Preço" prefWidth="100"/>
+            <TableColumn fx:id="colunaAtivo" text="Ativo" prefWidth="70"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="rotuloMensagem" styleClass="mensagem-erro"/>
+
+    <GridPane hgap="8" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="90"/>
+            <ColumnConstraints minWidth="200" hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="90"/>
+            <ColumnConstraints minWidth="200" hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Nome" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="campoNome" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Categoria" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <ComboBox fx:id="campoCategoria" GridPane.rowIndex="0" GridPane.columnIndex="3" maxWidth="Infinity"/>
+
+        <Label text="Sabor" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="campoSabor" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Preço (R$)" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <TextField fx:id="campoPreco" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+        <CheckBox fx:id="campoAtivo" text="Ativo" selected="true" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    </GridPane>
+
+    <HBox spacing="8">
+        <Button text="Novo" onAction="#novo" styleClass="botao-secundario"/>
+        <Button text="Salvar" onAction="#salvar"/>
+        <Button text="Excluir" onAction="#excluir" styleClass="botao-perigo"/>
+    </HBox>
+
+    <padding>
+        <Insets top="0" right="0" bottom="0" left="0"/>
+    </padding>
+</VBox>

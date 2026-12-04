@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="destinodoce.ui.MainViewController"
+            stylesheets="@app.css">
+
+    <left>
+        <VBox spacing="6" styleClass="menu-lateral">
+            <padding>
+                <Insets top="16" right="12" bottom="16" left="12"/>
+            </padding>
+
+            <Button text="Painel de vendas" maxWidth="Infinity" onAction="#abrirPainel"/>
+            <Button text="Nova venda"        maxWidth="Infinity" onAction="#abrirNovaVenda"/>
+            <Button text="Nova encomenda"    maxWidth="Infinity" onAction="#abrirNovaEncomenda"/>
+            <Button text="Clientes"          maxWidth="Infinity" onAction="#abrirClientes"/>
+            <Button text="Produtos"          maxWidth="Infinity" onAction="#abrirProdutos"/>
+            <Button text="Pagamentos"        maxWidth="Infinity" onAction="#abrirPagamentos"/>
+            <Button text="Relatórios"        maxWidth="Infinity" onAction="#abrirRelatorios"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="areaConteudo">
+            <padding>
+                <Insets top="16" right="16" bottom="16" left="16"/>
+            </padding>
+        </StackPane>
+    </center>
+
+</BorderPane>

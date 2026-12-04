@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="destinodoce.ui.RelatoriosController" spacing="12" styleClass="tela" VBox.vgrow="ALWAYS">
+
+    <Label text="Relatórios" styleClass="titulo-tela"/>
+
+    <HBox spacing="12">
+        <Label text="Período:"/>
+        <DatePicker fx:id="campoInicio"/>
+        <Label text="até"/>
+        <DatePicker fx:id="campoFim"/>
+        <Button text="Gerar relatório do período" onAction="#gerarRelatorioPeriodo"/>
+    </HBox>
+
+    <Label fx:id="rotuloResumoPeriodo"/>
+
+    <Separator/>
+
+    <HBox spacing="8">
+        <Label text="Produtos mais vendidos" style="-fx-font-weight: bold;"/>
+        <Button text="Atualizar" onAction="#carregarProdutosMaisVendidos" styleClass="botao-secundario"/>
+    </HBox>
+
+    <TableView fx:id="tabelaProdutos" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colunaProduto" text="Produto" prefWidth="260"/>
+            <TableColumn fx:id="colunaQuantidade" text="Quantidade vendida" prefWidth="160"/>
+        </columns>
+    </TableView>
+
+    <padding>
+        <Insets top="0" right="0" bottom="0" left="0"/>
+    </padding>
+</VBox>

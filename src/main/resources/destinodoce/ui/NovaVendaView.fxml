@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="destinodoce.ui.NovaVendaController" spacing="12" styleClass="tela" VBox.vgrow="ALWAYS">
+
+    <Label fx:id="rotuloTitulo" styleClass="titulo-tela"/>
+
+    <GridPane hgap="8" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="110"/>
+            <ColumnConstraints minWidth="220" hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints minWidth="180" hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Cliente" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="campoCliente" GridPane.rowIndex="0" GridPane.columnIndex="1" maxWidth="Infinity"/>
+
+        <Label text="Entrega/Retirada" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <ComboBox fx:id="campoModalidade" GridPane.rowIndex="0" GridPane.columnIndex="3" maxWidth="Infinity"/>
+
+        <Label fx:id="rotuloDataEntrega" text="Data de entrega" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="campoDataEntrega" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Itens do pedido"/>
+    <HBox spacing="8">
+        <ComboBox fx:id="campoProduto" promptText="Produto" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Spinner fx:id="campoQuantidade" prefWidth="90" editable="true"/>
+        <Button text="Adicionar item" onAction="#adicionarItem"/>
+        <Button text="Remover item selecionado" onAction="#removerItem" styleClass="botao-perigo"/>
+    </HBox>
+
+    <TableView fx:id="tabelaItens" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colunaItemProduto" text="Produto" prefWidth="220"/>
+            <TableColumn fx:id="colunaItemQuantidade" text="Qtd." prefWidth="60"/>
+            <TableColumn fx:id="colunaItemPrecoUnitario" text="Preço unit." prefWidth="100"/>
+            <TableColumn fx:id="colunaItemSubtotal" text="Subtotal" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="rotuloTotal" styleClass="total-destaque"/>
+
+    <Separator/>
+
+    <HBox spacing="8">
+        <Label text="Pagamento inicial (opcional)"/>
+        <ComboBox fx:id="campoFormaPagamento"/>
+        <TextField fx:id="campoValorPago" promptText="Valor pago (R$)" prefWidth="140"/>
+    </HBox>
+
+    <Label fx:id="rotuloMensagem" styleClass="mensagem-erro"/>
+
+    <HBox spacing="8">
+        <Button text="Salvar pedido" onAction="#salvarPedido"/>
+    </HBox>
+
+    <padding>
+        <Insets top="0" right="0" bottom="0" left="0"/>
+    </padding>
+</VBox>

@@ -1,0 +1,215 @@
+
+
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-background-color: #fbf8f6;
+    -fx-text-fill: #4b3933;
+}
+
+.menu-lateral {
+    -fx-background-color: #4b2d25;
+    -fx-padding: 18 12 18 12;
+}
+
+.menu-lateral .button {
+    -fx-alignment: CENTER_LEFT;
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-text-fill: #dccac3;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 11 13 11 13;
+    -fx-cursor: hand;
+}
+
+.menu-lateral .button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-text-fill: white;
+}
+
+.menu-lateral .button:armed,
+.menu-lateral .button:pressed {
+    -fx-background-color: #f7c7d1;
+    -fx-text-fill: #512f28;
+}
+
+#areaConteudo {
+    -fx-background-color: #fbf8f6;
+}
+
+.tela {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #eee2dd;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-padding: 26;
+    -fx-effect: dropshadow(gaussian, rgba(88,56,45,0.10), 18, 0, 0, 4);
+}
+
+.titulo-tela {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4c3028;
+}
+
+.mensagem-erro {
+    -fx-text-fill: #b3261e;
+    -fx-font-weight: bold;
+}
+
+.label {
+    -fx-text-fill: #5b453d;
+}
+
+.button {
+    -fx-background-color: #a8455d;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-radius: 9;
+    -fx-padding: 9 16 9 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #94364f;
+}
+
+.button:armed {
+    -fx-background-color: #7e2b41;
+}
+
+.button:disabled {
+    -fx-opacity: 0.55;
+}
+
+.botao-secundario {
+    -fx-background-color: white;
+    -fx-text-fill: #6c4d44;
+    -fx-border-color: #e7d8d2;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+}
+
+.botao-secundario:hover {
+    -fx-background-color: #fbf5f3;
+}
+
+.botao-perigo {
+    -fx-background-color: #fff7f7;
+    -fx-text-fill: #a34c4c;
+    -fx-border-color: #f0d6d6;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+}
+
+.botao-perigo:hover {
+    -fx-background-color: #fdeded;
+}
+
+.text-field,
+.combo-box,
+.date-picker,
+.spinner {
+    -fx-background-color: white;
+    -fx-background-radius: 9;
+    -fx-border-color: #e7d9d4;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+    -fx-text-fill: #563f37;
+    -fx-padding: 6 10 6 10;
+}
+
+.text-field:focused,
+.combo-box:focused,
+.date-picker:focused,
+.spinner:focused {
+    -fx-border-color: #c76f83;
+}
+
+.combo-box .list-cell,
+.combo-box .arrow-button {
+    -fx-text-fill: #563f37;
+    -fx-background-color: transparent;
+}
+
+.check-box {
+    -fx-text-fill: #5b453d;
+}
+
+.check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #e7d9d4;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #a8455d;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #eee3df;
+    -fx-border-radius: 11;
+    -fx-background-radius: 11;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #fdf9f8;
+    -fx-background-radius: 11 11 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #f0e7e3 transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #9a837b;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #f3eae7 transparent;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #fffdfc;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #fff8f9;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #fdebf0;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #56382f;
+}
+
+.table-view .cell {
+    -fx-text-fill: #725e57;
+    -fx-font-size: 12.5px;
+    -fx-padding: 8 14 8 14;
+}
+
+.separator *.line {
+    -fx-border-color: #f0e7e3 transparent transparent transparent;
+}
+
+.total-destaque {
+    -fx-background-color: linear-gradient(to bottom right, #56352c, #70483b);
+    -fx-background-radius: 14;
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-padding: 14 18 14 18;
+}

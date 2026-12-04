@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="destinodoce.ui.PagamentosController" spacing="12" styleClass="tela" VBox.vgrow="ALWAYS">
+
+    <Label text="Pagamentos" styleClass="titulo-tela"/>
+    <Label text="Acompanhe saldos e registre novos recebimentos." style="-fx-text-fill: #9a847d;"/>
+
+    <TableView fx:id="tabelaPedidos" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colunaPedido" text="Pedido" prefWidth="70"/>
+            <TableColumn fx:id="colunaCliente" text="Cliente" prefWidth="200"/>
+            <TableColumn fx:id="colunaTotal" text="Total" prefWidth="100"/>
+            <TableColumn fx:id="colunaPago" text="Valor pago" prefWidth="100"/>
+            <TableColumn fx:id="colunaSaldo" text="Saldo pendente" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <Separator/>
+
+    <Label fx:id="rotuloPedidoSelecionado" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #4c3028;"/>
+    <Label fx:id="rotuloSaldoAtual"/>
+
+    <HBox spacing="8">
+        <ComboBox fx:id="campoFormaPagamento" promptText="Condição de pagamento"/>
+        <TextField fx:id="campoValor" promptText="Valor recebido (R$)" prefWidth="160"/>
+        <Button text="Registrar pagamento" onAction="#registrarPagamento"/>
+        <Button text="Atualizar lista" onAction="#carregar" styleClass="botao-secundario"/>
+    </HBox>
+
+    <Label fx:id="rotuloMensagem" styleClass="mensagem-erro"/>
+
+    <padding>
+        <Insets top="0" right="0" bottom="0" left="0"/>
+    </padding>
+</VBox>
